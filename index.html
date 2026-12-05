@@ -2,180 +2,157 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DLapanDatu Hotel - SMK Negeri 1 Gerung</title>
+<title>DLapanDatu - Opera Style - SMK Negeri 1 Gerung</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial;background:#eef1f4;margin:0;padding:10px}
-.header{background:#0f3d2e;color:#fff;padding:16px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+*{box-sizing:border-box} body{font-family:Arial;background:#e8ecef;margin:0;padding:10px}
+.header{background:#0f3d2e;color:#fff;padding:14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
 .header h1{margin:0;font-size:20px} .header p{margin:2px 0;font-size:12px;opacity:.85}
-.card{background:#fff;padding:14px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #0001}
-input,select,textarea,button{width:100%;padding:11px;margin:5px 0;border-radius:8px;border:1px solid #ddd;font-family:Arial}
+.card{background:#fff;padding:14px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
+input,select,textarea,button{width:100%;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #cbd5e1;font-family:Arial}
 button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} button.blue{background:#2471a3} button.red{background:#c0392b} button.orange{background:#e67e22} button.grey{background:#7f8c8d} button.purple{background:#8e44ad}
-.tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{padding:10px 14px;border-radius:20px;background:#ddd;cursor:pointer;font-size:13px;font-weight:bold} .tab.active{background:#0f3d2e;color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{padding:9px 13px;border-radius:20px;background:#ddd;cursor:pointer;font-size:13px;font-weight:bold} .tab.active{background:#0f3d2e;color:#fff}
 .hidden{display:none} table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;vertical-align:top}
-.badge{padding:3px 9px;border-radius:20px;font-size:11px;color:#fff;white-space:nowrap} .in{background:#27ae60} .booked{background:#f39c12} .out{background:#95a5a6}
-.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:8px} .room{padding:10px;border-radius:10px;text-align:center;color:#fff;font-size:12px;cursor:pointer}
-.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px} .room-card{border:1px solid #eee;border-radius:10px;overflow:hidden} .room-card img{width:100%;height:150px;object-fit:cover} .room-card div{padding:10px}
-.notif{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;margin:6px 0}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;color:#fff} .in{background:#27ae60} .booked{background:#f39c12} .out{background:#95a5a6}
+/* OPERA STYLE */
+.opera{background:#f1f5f9;border:2px solid #0f3d2e;border-radius:10px;padding:12px}
+.opera h3{margin:0 0 8px;background:#0f3d2e;color:#fff;padding:8px;border-radius:6px;font-size:14px}
+.opera-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opera-grid label{font-size:11px;font-weight:bold;color:#334155}
+.opera-full{grid-column:span 2}
+.opera-btns{display:flex;gap:8px;margin-top:10px}
+.opera-btns button{flex:1}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:8px} .room{padding:10px;border-radius:8px;text-align:center;color:#fff;font-size:12px;cursor:pointer}
+.room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px} .room-card{border:1px solid #eee;border-radius:10px;overflow:hidden} .room-card img{width:100%;height:140px;object-fit:cover} .room-card div{padding:10px}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .kpi div{background:#0f3d2e;color:#fff;padding:12px;border-radius:10px;text-align:center} .kpi b{font-size:20px;display:block} .kpi span{font-size:11px}
-.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px} .menu-item{border:1px solid #eee;border-radius:10px;overflow:hidden;text-align:left} .menu-item img{width:100%;height:130px;object-fit:cover} .menu-item div{padding:10px} .menu-item b{font-size:14px} .menu-item p{font-size:12px;color:#666;margin:3px 0} .en{font-style:italic;color:#888!important;font-size:11px!important}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px} .menu-item{border:1px solid #eee;border-radius:10px;overflow:hidden} .menu-item img{width:100%;height:130px;object-fit:cover} .menu-item div{padding:10px} .menu-item p{font-size:12px;color:#666;margin:3px 0} .en{font-style:italic;color:#888!important;font-size:11px!important}
 .qr-box{text-align:center;border:2px dashed #0a7a5c;padding:12px;border-radius:12px;background:#f0fff8}
-.laundry-box{background:#fef9e7;border:1px solid #f9e79f;padding:12px;border-radius:10px;margin:10px 0}
-@media(max-width:600px){.rooms{grid-template-columns:repeat(4,1fr)} .room-grid{grid-template-columns:1fr} .menu-grid{grid-template-columns:1fr} .kpi{grid-template-columns:repeat(2,1fr)} .header{flex-direction:column;align-items:flex-start}}
+.notif{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;margin:6px 0}
+.laundry-box{background:#fef9e7;border:1px solid #f9e79f;padding:12px;border-radius:10px}
+@media(max-width:600px){.opera-grid{grid-template-columns:1fr} .opera-full{grid-column:span 1} .rooms{grid-template-columns:repeat(4,1fr)} .room-grid,.menu-grid{grid-template-columns:1fr} .kpi{grid-template-columns:repeat(2,1fr)} .opera-btns{flex-direction:column}}
 @media print{body *{visibility:hidden} #struk,#struk *{visibility:visible} #struk{position:absolute;top:0;left:0;width:100%}}
 </style>
 </head>
 <body>
 <div id="guestMode" class="hidden">
-  <div class="header"><div><h1>🏨 DLapanDatu Hotel</h1><p id="guestTitle">Room Service - Kamar 101</p><p>SMK Negeri 1 Gerung - Lombok Barat, NTB | Order from your phone, no need to call FO</p></div></div>
-  <div class="card"><h3>🍽️ Menu Room Service / Lombok Special</h3><p style="font-size:13px;color:#666">Pilih menu, pencet Order. Pesanan langsung masuk ke Dapur & FO. / Choose menu, tap Order. Your order goes directly to Kitchen & FO.</p><div class="menu-grid" id="guestMenu"></div></div>
-  <div class="card laundry-box"><h3>👕 Laundry Service / Layanan Laundry</h3><p style="font-size:12px">Cuci + Setrika - Wash & Iron | Diambil jam 09.00, kembali besok jam 17.00 / Picked up 09.00, returned tomorrow 17.00</p><select id="guestLaundry"><option value="30000|Cuci + Setrika - Wash & Iron">Cuci + Setrika / Wash & Iron - Rp 30.000/kg</option><option value="20000|Setrika Saja - Iron Only">Setrika Saja / Iron Only - Rp 20.000/kg</option><option value="50000|Express 3 Jam - Express 3 Hours">Express 3 Jam / Express 3 Hours - Rp 50.000/kg</option></select><input id="guestLaundryKg" type="number" value="2" placeholder="Berapa Kg? / How many Kg?"><button class="purple" onclick="guestLaundryOrder()">🧺 Order Laundry</button></div>
-  <div class="card"><h3>🧹 Minta Housekeeping / Request Housekeeping</h3><select id="guestHK"><option>Minta Handuk Tambahan / Extra Towel</option><option>Minta Ganti Sprei / Change Bed Sheet</option><option>Minta Dibersihkan Kamarnya / Clean My Room</option><option>Minta Air Mineral Tambahan / Extra Mineral Water</option></select><button class="blue" onclick="guestHKOrder()">Kirim ke Housekeeping / Send</button></div>
-  <div class="card"><h3>🔧 Lapor Kerusakan / Report Damage</h3><select id="guestEng"><option>AC Tidak Dingin / AC Not Cold</option><option>Lampu Mati / Lamp Off</option><option>Keran Bocor / Leaking Tap</option><option>TV Rusak / TV Broken</option></select><button class="orange" onclick="guestEngOrder()">Lapor ke Engineering / Report</button></div>
+  <div class="header"><div><h1>🏨 DLapanDatu Hotel</h1><p id="guestTitle">Room Service - Kamar 101</p><p>SMK Negeri 1 Gerung - Lombok Barat, NTB | Order from your phone</p></div></div>
+  <div class="card"><h3>🍽️ Menu Room Service / Lombok Special</h3><div class="menu-grid" id="guestMenu"></div></div>
+  <div class="card laundry-box"><h3>👕 Laundry Service</h3><select id="guestLaundry"><option value="30000|Cuci + Setrika - Wash & Iron">Cuci + Setrika / Wash & Iron - Rp 30.000/kg</option><option value="20000|Setrika Saja - Iron Only">Setrika Saja / Iron Only - Rp 20.000/kg</option><option value="50000|Express 3 Jam - Express 3 Hours">Express 3 Jam / Express 3 Hours - Rp 50.000/kg</option></select><input id="guestLaundryKg" type="number" value="2" placeholder="Berapa Kg?"><button class="purple" onclick="guestLaundryOrder()">🧺 Order Laundry</button></div>
+  <div class="card"><h3>🧹 Housekeeping / 🔧 Engineering</h3><select id="guestHK"><option>Minta Handuk Tambahan / Extra Towel</option><option>Minta Ganti Sprei / Change Sheet</option><option>Minta Dibersihkan Kamarnya / Clean My Room</option><option>AC Tidak Dingin / AC Not Cold</option><option>Lampu Mati / Lamp Off</option></select><button class="blue" onclick="guestHKOrder()">Kirim / Send</button></div>
   <div class="card" id="guestHasil"><p style="font-size:13px;color:#888">Belum ada pesanan / No order yet.</p></div>
-  <p style="text-align:center;font-size:12px;color:#888">DLapanDatu Hotel - Teaching Factory SMK Negeri 1 Gerung ❤️<br>Terima kasih sudah menginap / Thank you for staying with us</p>
 </div>
 <div id="login" class="card" style="max-width:440px;margin:50px auto;text-align:center">
-<h1>🏨 DLapanDatu Hotel</h1><p>FO System - SMK Negeri 1 Gerung</p><p style="font-size:12px;color:#666">Teaching Factory - Lombok Barat, NTB<br>All Department + QR Guest + Laundry</p>
+<h1>🏨 DLapanDatu Hotel</h1><p><b>Opera Style - FO System</b></p><p style="font-size:12px;color:#666">SMK Negeri 1 Gerung - Lombok Barat, NTB<br>Teaching Factory - Model Opera PMS Prama</p>
 <input id="user" placeholder="Nama Petugas, misal: Made">
 <select id="dept"><option>Front Office</option><option>Housekeeping</option><option>F&B / Restaurant</option><option>Engineering</option><option>Accounting</option></select>
 <select id="shift"><option>Shift Pagi (07.00-15.00)</option><option>Shift Sore (15.00-23.00)</option><option>Shift Malam (23.00-07.00)</option></select>
 <button onclick="masuk()">Masuk ke Sistem / Login</button>
-<button class="grey" onclick="bukaGuestDemo()">👀 Lihat Tampilan Tamu (Demo QR) / Guest View</button>
-<p style="font-size:12px;color:#888">Demo untuk latihan staf DLapanDatu Hotel</p>
+<button class="grey" onclick="bukaGuestDemo()">👀 Lihat Tampilan Tamu (QR)</button>
 </div>
 <div id="app" class="hidden">
-<div class="header"><div><h1>🏨 DLapanDatu Hotel</h1><p id="infoPetugas"></p><p>SMK Negeri 1 Gerung - Lombok Barat, NTB | FO System + QR Guest + Laundry</p></div><button class="grey" style="width:auto" onclick="location.reload()">Logout</button></div>
-<div class="card"><h3>📊 Dashboard Hari Ini / Today</h3><div class="kpi"><div><b id="kpiTerisi">0</b><span>Kamar Terisi / Occupied</span></div><div><b id="kpiBooked">0</b><span>Reservation</span></div><div><b id="kpiKotor">0</b><span>Kamar Kotor / Dirty</span></div><div><b id="kpiUang">Rp 0</b><span>Total Pendapatan / Revenue</span></div></div><div id="notifDept"></div></div>
+<div class="header"><div><h1>🏨 DLapanDatu Hotel - OPERA STYLE</h1><p id="infoPetugas"></p><p>SMK Negeri 1 Gerung - Lombok Barat, NTB</p></div><button class="grey" style="width:auto" onclick="location.reload()">Logout</button></div>
+<div class="card"><h3>📊 Dashboard Hari Ini</h3><div class="kpi"><div><b id="kpiTerisi">0</b><span>Occupied</span></div><div><b id="kpiBooked">0</b><span>Reservation</span></div><div><b id="kpiKotor">0</b><span>Dirty</span></div><div><b id="kpiUang">Rp 0</b><span>Revenue</span></div></div></div>
 <div class="tabs">
-<div class="tab active" onclick="showTab('fo',this)">🛎️ Front Office</div>
-<div class="tab" onclick="showTab('kamar',this)">🛏️ Tipe Kamar / Room Types</div>
-<div class="tab" onclick="showTab('qr',this)">📱 QR Room Service</div>
+<div class="tab active" onclick="showTab('fo',this)">🛎️ Front Office - Opera</div>
+<div class="tab" onclick="showTab('kamar',this)">🛏️ Room Types</div>
+<div class="tab" onclick="showTab('qr',this)">📱 QR</div>
 <div class="tab" onclick="showTab('hk',this)">🧹 Housekeeping</div>
-<div class="tab" onclick="showTab('fb',this)">🍽️ F&B / Dapur</div>
+<div class="tab" onclick="showTab('fb',this)">🍽️ F&B</div>
 <div class="tab" onclick="showTab('laundry',this)">👕 Laundry</div>
 <div class="tab" onclick="showTab('eng',this)">🔧 Engineering</div>
 <div class="tab" onclick="showTab('acc',this)">🧾 Accounting</div>
 </div>
 <div id="tab-fo" class="card">
-<h3>1. Reservation Baru / New Reservation</h3>
-<input id="nama" placeholder="Nama Tamu / Guest Name"><input id="nohp" placeholder="No HP Tamu / Phone">
-<select id="tipe"><option value="650000|Superior">Superior - Rp 650.000/mlm / night - Queen Bed</option><option value="850000|Deluxe">Deluxe - Rp 850.000/mlm - King Bed + Balkon</option><option value="1200000|Family Room">Family Room - Rp 1.200.000/mlm - 2 Queen Bed, 4 Pax</option><option value="1500000|Suite">Suite - Rp 1.500.000/mlm - King + Living Room + Jacuzzi</option></select>
-<div style="display:flex;gap:8px"><input id="cin" type="date"><input id="cout" type="date"></div>
-<input id="jml" type="number" placeholder="Jumlah Tamu / Guests"><input id="req" placeholder="Special Request">
-<select id="kamarPilih"></select><button onclick="addRes()">+ Tambah Reservation / Add Reservation</button>
-<h3>2. Daftar Tamu / Guest List</h3><table><thead><tr><th>Tamu / Kamar</th><th>Status</th><th>Bill</th><th>Aksi / Action</th></tr></thead><tbody id="list"></tbody></table>
-<h3>3. Miscellaneous Charge</h3><select id="pilihTamu"></select>
-<select id="item"><option>Makan Restoran - 150000</option><option>Ayam Taliwang - 95000</option><option>Laundry - 30000</option><option>Extra Bed - 200000</option><option>Minibar - 120000</option></select>
-<input id="qty" type="number" value="1"><input id="ket" placeholder="Keterangan / Note"><button class="blue" onclick="addCharge()">+ Tambah Charge / Add Charge</button>
+<div class="opera">
+<h3>🖥️ RESERVATION - OPERA STYLE | DLapanDatu Hotel - SMK Negeri 1 Gerung</h3>
+<div class="opera-grid">
+<div><label>Guest Name / Nama Tamu *</label><input id="nama" placeholder="e.g. Valerie Juan"></div>
+<div><label>Phone / No HP</label><input id="nohp" placeholder="08xx"></div>
+<div><label>Room Type</label><select id="tipe"><option value="650000|Superior">Superior - DLX - Rp 650.000</option><option value="850000|Deluxe">Deluxe - DLX - Rp 850.000</option><option value="1200000|Family Room">Family Room - FAM - Rp 1.200.000</option><option value="1500000|Suite">Suite - STE - Rp 1.500.000</option></select></div>
+<div><label>Room No / Nomor Kamar</label><select id="kamarPilih"></select></div>
+<div><label>Arrival / Check-In</label><input id="cin" type="date"></div>
+<div><label>Departure / Check-Out</label><input id="cout" type="date"></div>
+<div><label>Rate Code</label><select id="rateCode"><option>RACK - Normal</option><option>CORP - Corporate</option><option>TRAVEL - Travel Agent</option><option>FAM - Family / Staff</option><option>GOV - Government</option></select></div>
+<div><label>No. of Guests / Jumlah Tamu</label><input id="jml" type="number" placeholder="2"></div>
+<div><label>Booker / Pemesan</label><input id="booker" placeholder="Traveloka / Langsung / Telepon"></div>
+<div><label>Market / Segment</label><select id="market"><option>Walk-In</option><option>Online Travel</option><option>Corporate</option><option>Government</option><option>Group</option></select></div>
+<div class="opera-full"><label>Special Request / Permintaan Khusus</label><input id="req" placeholder="e.g. Kamar non-smoking, lantai atas, extra bed"></div>
+</div>
+<div class="opera-btns"><button onclick="addRes()">+ RESERVATION</button><button class="blue" onclick="addResAndCheckin()">✅ RESERVATION + CHECK-IN</button></div>
+<p style="font-size:11px;color:#666;margin:5px 0">* Cara pakai: Isi form di atas seperti di Opera Prama, pencet Reservation untuk booking, atau langsung Check-In kalau tamu sudah datang.</p>
+</div>
+<h3>2. Arrival List / Daftar Tamu - In House</h3>
+<table><thead><tr><th>Guest / Room</th><th>Status</th><th>Bill</th><th>Action</th></tr></thead><tbody id="list"></tbody></table>
+<h3>3. Miscellaneous Charge - Opera Style</h3>
+<div class="opera-grid"><div><label>Pilih Tamu</label><select id="pilihTamu"></select></div><div><label>Item Charge</label><select id="item"><option>Ayam Taliwang - 95000</option><option>Plecing Kangkung - 35000</option><option>Sate Rembiga - 65000</option><option>Laundry - 30000</option><option>Extra Bed - 200000</option><option>Minibar - 120000</option><option>Makan Restoran - 150000</option></select></div><div><label>Qty</label><input id="qty" type="number" value="1"></div><div><label>Keterangan</label><input id="ket" placeholder="Note"></div></div>
+<button class="blue" onclick="addCharge()">+ Tambah Charge / Post Charge</button>
 <div id="detailBill" style="font-size:13px;white-space:pre-line;background:#f9f9f9;padding:10px;border-radius:8px;margin-top:8px"></div>
-<div id="struk"><h3>🧾 Struk Terakhir / Last Receipt</h3><div id="strukIsi" style="white-space:pre-line;font-size:13px">Belum ada check-out / No check-out yet</div><button class="orange" onclick="window.print()">🖨️ Print / Save PDF</button></div>
-<h3>4. Serah Terima Shift / Shift Handover</h3><textarea id="pesanShift" placeholder="Pesan untuk shift berikutnya / Message for next shift"></textarea><button class="purple" onclick="kirimShift()">Kirim Pesan / Send</button><div id="listShift"></div>
+<div id="struk"><h3>🧾 Guest Registration Card + Bill / Struk</h3><div id="strukIsi" style="white-space:pre-line;font-size:13px;border:1px dashed #999;padding:10px">Belum ada check-out</div><button class="orange" onclick="window.print()">🖨️ Print Registration Card / Struk</button></div>
+<h3>4. Shift Handover</h3><textarea id="pesanShift" placeholder="Pesan untuk shift berikutnya"></textarea><button class="purple" onclick="kirimShift()">Kirim Pesan</button><div id="listShift"></div>
 </div>
 <div id="tab-kamar" class="card hidden">
-<h3>🛏️ Tipe Kamar DLapanDatu Hotel - SMK Negeri 1 Gerung</h3>
+<h3>🛏️ Room Types - 20 Kamar</h3>
 <div class="room-grid">
-<div class="room-card"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80"><div><b>Superior - Rp 650.000/mlm</b><p>Queen Bed, AC, TV 43", Shower, Breakfast 1 pax</p><p class="en">Queen Bed, AC, 43" TV, Shower, Breakfast 1 pax</p><button onclick="pilihKamar('Superior')">Pilih / Select Superior</button></div></div>
-<div class="room-card"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"><div><b>Deluxe - Rp 850.000/mlm</b><p>King Bed, Balkon, Bathtub, TV 55", Breakfast 2 pax, View Garden</p><p class="en">King Bed, Balcony, Bathtub, 55" TV, Breakfast 2 pax, Garden View</p><button onclick="pilihKamar('Deluxe')">Pilih / Select Deluxe</button></div></div>
-<div class="room-card"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&q=80"><div><b>Family Room - Rp 1.200.000/mlm</b><p>2 Queen Bed, Buat 4 Orang, Sofa, TV 55", Breakfast 4 pax</p><p class="en">2 Queen Beds, For 4 Persons, Sofa, 55" TV, Breakfast 4 pax</p><button onclick="pilihKamar('Family Room')">Pilih / Select Family</button></div></div>
-<div class="room-card"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80"><div><b>Suite - Rp 1.500.000/mlm</b><p>King Bed + Ruang Tamu, Jacuzzi, Balkon Private, Butler</p><p class="en">King Bed + Living Room, Jacuzzi, Private Balcony, Butler Service</p><button onclick="pilihKamar('Suite')">Pilih / Select Suite</button></div></div>
+<div class="room-card"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80"><div><b>Superior - Rp 650.000</b><p>Queen Bed, AC, TV 43", Breakfast 1 pax</p><p class="en">Queen Bed, AC, 43" TV, Breakfast 1 pax</p><button onclick="pilihKamar('Superior')">Pilih Superior</button></div></div>
+<div class="room-card"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"><div><b>Deluxe - Rp 850.000</b><p>King Bed, Balkon, Bathtub, Breakfast 2 pax</p><p class="en">King Bed, Balcony, Bathtub, Breakfast 2 pax</p><button onclick="pilihKamar('Deluxe')">Pilih Deluxe</button></div></div>
+<div class="room-card"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&q=80"><div><b>Family Room - Rp 1.200.000</b><p>2 Queen Bed, 4 Orang, Breakfast 4 pax</p><p class="en">2 Queen Beds, For 4 Persons, Breakfast 4 pax</p><button onclick="pilihKamar('Family Room')">Pilih Family</button></div></div>
+<div class="room-card"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80"><div><b>Suite - Rp 1.500.000</b><p>King + Living Room, Jacuzzi, Butler</p><p class="en">King + Living Room, Jacuzzi, Butler</p><button onclick="pilihKamar('Suite')">Pilih Suite</button></div></div>
 </div>
-<h3>Status Kamar / Room Status - Total 20 Kamar (Klik untuk ubah / Click to change)</h3><div class="rooms" id="rooms"></div>
+<h3>Status Kamar - Klik untuk ubah</h3><div class="rooms" id="rooms"></div>
 </div>
 <div id="tab-qr" class="card hidden">
-<h3>📱 QR Room Service - Buat Ditempel di Kamar / For Room Door</h3><p style="font-size:13px;color:#555">Pilih kamar, pencet Buat QR, print, tempel di meja kamar. / Select room, tap Create QR, print, stick on table.</p>
-<select id="qrKamar"></select>
-<button onclick="buatQR()">Buat QR Kamar Ini / Create QR</button>
-<div id="qrHasil"></div>
-<h3>📩 Order Masuk dari QR Tamu (Live) / Live Guest Orders</h3><div id="listQR"></div>
+<h3>📱 QR Room Service</h3><select id="qrKamar"></select><button onclick="buatQR()">Buat QR Kamar Ini</button><div id="qrHasil"></div><h3>Order Masuk dari QR (Live)</h3><div id="listQR"></div>
 </div>
-<div id="tab-hk" class="card hidden">
-<h3>🧹 Housekeeping</h3><select id="hkKamar"></select>
-<label><input type="checkbox" style="width:auto"> Ganti Sprei / Change Sheet</label><br><label><input type="checkbox" style="width:auto"> Bersihkan Kamar Mandi / Clean Bathroom</label><br><label><input type="checkbox" style="width:auto"> Cek Minibar / Check Minibar</label><br>
-<textarea id="hkCatatan" placeholder="Catatan / Note"></textarea><button onclick="selesaiHK()">✅ Selesai Cleaning - Kamar Siap Dijual / Done - Ready to Sell</button>
-<h3>Permintaan dari Tamu / Guest Requests</h3><input id="hkReq" placeholder="Misal: Kamar 102 minta handuk / e.g. Room 102 extra towel"><button class="blue" onclick="tambahHKReq()">+ Tambah / Add</button><div id="listHK"></div>
-</div>
-<div id="tab-fb" class="card hidden">
-<h3>🍽️ F&B / Dapur - Semua Order / All Orders</h3>
-<select id="fbTamu"></select>
-<select id="fbMenu"><option>Ayam Taliwang - 95000</option><option>Plecing Kangkung - 35000</option><option>Sate Rembiga - 65000</option><option>Bebalung - 75000</option><option>Nasi Balap Puyung - 45000</option><option>Nasi Goreng Special - 85000</option><option>Mie Goreng - 75000</option><option>Cappuccino - 55000</option><option>Es Sarang Burung - 30000</option></select>
-<input id="fbQty" type="number" value="1"><input id="fbKet" placeholder="Catatan dapur / Kitchen note"><button onclick="orderFB()">🍳 Kirim Order ke Dapur + Bill / Send to Kitchen</button><div id="listFB"></div>
-</div>
-<div id="tab-laundry" class="card hidden">
-<h3>👕 Laundry Service - DLapanDatu</h3>
-<div class="laundry-box"><b>Harga / Price:</b><br>Cuci + Setrika / Wash & Iron: Rp 30.000/kg<br>Setrika Saja / Iron Only: Rp 20.000/kg<br>Express 3 Jam / Express 3 Hours: Rp 50.000/kg<br><small>Diambil 09.00, kembali besok 17.00 / Picked up 09.00, returned tomorrow 17.00</small></div>
-<select id="laundryTamu"></select>
-<select id="laundryJenis"><option value="30000|Cuci + Setrika">Cuci + Setrika / Wash & Iron - Rp 30.000/kg</option><option value="20000|Setrika Saja">Setrika Saja / Iron Only - Rp 20.000/kg</option><option value="50000|Express 3 Jam">Express 3 Jam / Express 3 Hours - Rp 50.000/kg</option></select>
-<input id="laundryKg" type="number" value="2" placeholder="Berat Kg / Weight Kg"><button class="purple" onclick="orderLaundry()">🧺 Tambah Laundry + Masuk Bill / Add Laundry</button><div id="listLaundry"></div>
-</div>
-<div id="tab-eng" class="card hidden">
-<h3>🔧 Engineering</h3><select id="engKamar"></select><select id="engJenis"><option>AC Tidak Dingin / AC Not Cold</option><option>Lampu Mati / Lamp Off</option><option>Keran Bocor / Leaking Tap</option><option>TV Rusak / TV Broken</option><option>Kunci Macet / Stuck Key</option></select><textarea id="engKet" placeholder="Detail / Detail"></textarea><button class="orange" onclick="laporEng()">🚨 Lapor ke Engineering / Report</button><div id="listEng"></div>
-</div>
-<div id="tab-acc" class="card hidden">
-<h3>🧾 Accounting</h3><div id="laporan"></div><button class="blue" onclick="buatLaporan()">📊 Buat Laporan Hari Ini / Daily Report</button><button onclick="window.print()">🖨️ Print Laporan / Print Report</button>
-<h3>Request Dana / Barang / Fund Request</h3><input id="accReq" placeholder="Misal: Beli kopi 5kg / e.g. Buy coffee 5kg"><button class="purple" onclick="tambahAcc()">+ Ajukan / Request</button><div id="listAcc"></div>
-</div>
+<div id="tab-hk" class="card hidden"><h3>🧹 Housekeeping</h3><select id="hkKamar"></select><textarea id="hkCatatan" placeholder="Catatan"></textarea><button onclick="selesaiHK()">✅ Selesai Cleaning - Vacant</button><h3>Permintaan Tamu</h3><input id="hkReq" placeholder="Kamar 102 minta handuk"><button class="blue" onclick="tambahHKReq()">+ Tambah</button><div id="listHK"></div></div>
+<div id="tab-fb" class="card hidden"><h3>🍽️ F&B / Dapur</h3><select id="fbTamu"></select><select id="fbMenu"><option>Ayam Taliwang - 95000</option><option>Plecing Kangkung - 35000</option><option>Sate Rembiga - 65000</option><option>Bebalung - 75000</option><option>Nasi Balap Puyung - 45000</option><option>Nasi Goreng Special - 85000</option><option>Es Sarang Burung - 30000</option><option>Kopi Lombok - 35000</option></select><input id="fbQty" type="number" value="1"><button onclick="orderFB()">🍳 Kirim ke Dapur + Bill</button><div id="listFB"></div></div>
+<div id="tab-laundry" class="card hidden"><h3>👕 Laundry</h3><div class="laundry-box">Cuci + Setrika Rp 30.000/kg | Setrika Saja Rp 20.000/kg | Express 3 Jam Rp 50.000/kg<br><small>Diambil 09.00, kembali besok 17.00</small></div><select id="laundryTamu"></select><select id="laundryJenis"><option value="30000|Cuci + Setrika">Cuci + Setrika - Rp 30.000/kg</option><option value="20000|Setrika Saja">Setrika Saja - Rp 20.000/kg</option><option value="50000|Express 3 Jam">Express 3 Jam - Rp 50.000/kg</option></select><input id="laundryKg" type="number" value="2"><button class="purple" onclick="orderLaundry()">🧺 Tambah Laundry + Bill</button><div id="listLaundry"></div></div>
+<div id="tab-eng" class="card hidden"><h3>🔧 Engineering</h3><select id="engKamar"></select><select id="engJenis"><option>AC Tidak Dingin / AC Not Cold</option><option>Lampu Mati / Lamp Off</option><option>Keran Bocor / Leaking Tap</option><option>TV Rusak / TV Broken</option></select><button class="orange" onclick="laporEng()">🚨 Lapor</button><div id="listEng"></div></div>
+<div id="tab-acc" class="card hidden"><h3>🧾 Accounting</h3><div id="laporan"></div><button class="blue" onclick="buatLaporan()">📊 Buat Laporan Hari Ini</button><button onclick="window.print()">🖨️ Print Laporan</button><h3>Request Dana / Barang</h3><input id="accReq" placeholder="Beli kopi 5kg"><button class="purple" onclick="tambahAcc()">+ Ajukan</button><div id="listAcc"></div></div>
 </div>
 <script>
-const SHEET_URL = ""; // Nanti isi link Google Sheet kamu di sini, contoh: https://script.google.com/macros/s/xxx/exec
-let petugas='', dept='', shift=''; let data=[]; let rooms={};
+const SHEET_URL="";
+let petugas='',dept='',shift=''; let data=[]; let rooms={};
 let nomorKamar=[101,102,103,104,105,106,107,108,201,202,203,204,205,206,301,302,401,402,403,404];
 nomorKamar.forEach(k=>rooms[k]='VACANT');
-let listShift=[], listHK=[], listFB=[], listEng=[], listAcc=[], listQR=[], listLaundry=[];
+let listShift=[],listHK=[],listFB=[],listEng=[],listAcc=[],listQR=[],listLaundry=[];
 let MENU=[
  {nama:'Ayam Taliwang',harga:95000,img:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80',desc:'Ayam bakar pedas khas Lombok, nasi, plecing',en:'Grilled spicy chicken, Lombok signature, rice & plecing'},
  {nama:'Plecing Kangkung',harga:35000,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80',desc:'Kangkung, sambal tomat pedas, kacang',en:'Water spinach, spicy tomato sambal, peanuts'},
  {nama:'Sate Rembiga',harga:65000,img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80',desc:'Sate sapi pedas manis khas Rembiga',en:'Spicy sweet beef satay from Rembiga village'},
  {nama:'Bebalung',harga:75000,img:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',desc:'Sup tulang sapi pedas gurih khas Lombok',en:'Traditional spicy beef rib soup'},
  {nama:'Nasi Balap Puyung',harga:45000,img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80',desc:'Nasi + ayam suwir pedas + telur',en:'Rice + spicy shredded chicken + egg'},
- {nama:'Sate Bulayak',harga:55000,img:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80',desc:'Sate sapi + lontong daun aren',en:'Beef satay + rice cake in palm leaf'},
  {nama:'Nasi Goreng Special',harga:85000,img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80',desc:'Nasi goreng, telur, ayam, kerupuk',en:'Fried rice, egg, chicken, crackers'},
- {nama:'Mie Goreng',harga:75000,img:'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=80',desc:'Mie goreng spesial, sayur, telur',en:'Special fried noodle, vegetables, egg'},
- {nama:'Es Sarang Burung',harga:30000,img:'https://images.unsplash.com/photo-1553787499-6f9133860278?w=800&q=80',desc:'Minuman segar khas Lombok, manis dingin',en:'Lombok sweet cold drink, refreshing'},
+ {nama:'Es Sarang Burung',harga:30000,img:'https://images.unsplash.com/photo-1553787499-6f9133860278?w=800&q=80',desc:'Minuman segar khas Lombok',en:'Lombok sweet cold drink, refreshing'},
  {nama:'Kopi Lombok',harga:35000,img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80',desc:'Kopi hitam pekat khas Lombok',en:'Strong black Lombok coffee'},
- {nama:'Cappuccino',harga:55000,img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=800&q=80',desc:'Kopi susu panas, foam lembut',en:'Hot milk coffee, soft foam'},
- {nama:'Es Kelapa Muda',harga:28000,img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80',desc:'Kelapa muda dingin, segar',en:'Fresh young coconut, cold'},
 ];
 let params=new URLSearchParams(location.search); let modeGuest=params.get('mode'); let roomGuest=params.get('room')||'101';
-if(modeGuest=='guest'){
-  document.getElementById('login').classList.add('hidden');
-  document.getElementById('guestMode').classList.remove('hidden');
-  document.getElementById('guestTitle').innerText='Room Service - Kamar / Room '+roomGuest+' | DLapanDatu';
-  let h=''; MENU.forEach((m,i)=>{ h+=`<div class="menu-item"><img src="${m.img}"><div><b>${m.nama}</b><p>${m.desc}</p><p class="en">${m.en}</p><p><b>Rp ${m.harga.toLocaleString('id-ID')}</b></p><button onclick="guestOrder(${i})">+ Order ${m.nama}</button></div></div>` });
-  document.getElementById('guestMenu').innerHTML=h;
-}
+if(modeGuest=='guest'){ document.getElementById('login').classList.add('hidden'); document.getElementById('guestMode').classList.remove('hidden'); document.getElementById('guestTitle').innerText='Room Service - Kamar / Room '+roomGuest; let h=''; MENU.forEach((m,i)=>{ h+=`<div class="menu-item"><img src="${m.img}"><div><b>${m.nama}</b><p>${m.desc}</p><p class="en">${m.en}</p><p><b>Rp ${m.harga.toLocaleString('id-ID')}</b></p><button onclick="guestOrder(${i})">+ Order ${m.nama}</button></div></div>` }); document.getElementById('guestMenu').innerHTML=h; }
 function kirimSheet(d){ if(!SHEET_URL) return; fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{}); }
 function bukaGuestDemo(){ window.open(location.pathname+'?mode=guest&room=101','_blank'); }
-function guestOrder(i){ let m=MENU[i]; let teks='✅ Order Berhasil! / Order Success! '+m.nama+' - Rp '+m.harga.toLocaleString('id-ID')+' untuk Kamar / Room '+roomGuest+'. Dapur sedang menyiapkan / Kitchen is preparing, 15-20 menit.'; document.getElementById('guestHasil').innerHTML=`<div class="notif">${teks}</div>`+document.getElementById('guestHasil').innerHTML; alert(teks); }
-function guestLaundryOrder(){ let v=document.getElementById('guestLaundry').value.split('|'); let kg=parseFloat(document.getElementById('guestLaundryKg').value)||1; let total=parseInt(v[0])*kg; let teks='🧺 Laundry Order Berhasil! '+v[1]+' - '+kg+' Kg = Rp '+total.toLocaleString('id-ID')+' Kamar / Room '+roomGuest+'. Housekeeping akan ambil jam 09.00 / Housekeeping will pick up at 09.00.'; document.getElementById('guestHasil').innerHTML=`<div class="notif">${teks}</div>`+document.getElementById('guestHasil').innerHTML; alert(teks); }
-function guestHKOrder(){ let v=document.getElementById('guestHK').value; document.getElementById('guestHasil').innerHTML=`<div class="notif">🧹 Permintaan terkirim / Request sent: ${v} untuk Kamar / Room ${roomGuest}.</div>`+document.getElementById('guestHasil').innerHTML; alert('Permintaan Housekeeping terkirim! / Request sent!'); }
-function guestEngOrder(){ let v=document.getElementById('guestEng').value; document.getElementById('guestHasil').innerHTML=`<div class="notif">🔧 Laporan terkirim / Report sent: ${v} Kamar / Room ${roomGuest}.</div>`+document.getElementById('guestHasil').innerHTML; alert('Laporan terkirim! / Report sent!'); }
-function masuk(){ petugas=document.getElementById('user').value||'Petugas'; dept=document.getElementById('dept').value; shift=document.getElementById('shift').value; document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('infoPetugas').innerText='Petugas / Staff: '+petugas+' | Dept: '+dept+' | '+shift; renderRooms(); render(); updateKPI(); }
+function guestOrder(i){ let m=MENU[i]; let t='✅ Order Berhasil! '+m.nama+' - Rp '+m.harga.toLocaleString('id-ID')+' Kamar '+roomGuest; document.getElementById('guestHasil').innerHTML=`<div class="notif">${t}</div>`+document.getElementById('guestHasil').innerHTML; alert(t); }
+function guestLaundryOrder(){ let v=document.getElementById('guestLaundry').value.split('|'); let kg=parseFloat(document.getElementById('guestLaundryKg').value)||1; let total=parseInt(v[0])*kg; let t='🧺 Laundry Berhasil! '+v[1]+' '+kg+' Kg = Rp '+total.toLocaleString('id-ID')+' Kamar '+roomGuest; document.getElementById('guestHasil').innerHTML=`<div class="notif">${t}</div>`+document.getElementById('guestHasil').innerHTML; alert(t); }
+function guestHKOrder(){ let v=document.getElementById('guestHK').value; document.getElementById('guestHasil').innerHTML=`<div class="notif">🧹 Request terkirim: ${v} Kamar ${roomGuest}</div>`+document.getElementById('guestHasil').innerHTML; alert('Request terkirim!'); }
+function masuk(){ petugas=document.getElementById('user').value||'Petugas'; dept=document.getElementById('dept').value; shift=document.getElementById('shift').value; document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('infoPetugas').innerText='Petugas: '+petugas+' | Dept: '+dept+' | '+shift; renderRooms(); render(); updateKPI(); }
 function showTab(id,el){ document.querySelectorAll('[id^="tab-"]').forEach(e=>e.classList.add('hidden')); document.getElementById('tab-'+id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); }
-function pilihKamar(t){ showTab('fo', document.querySelectorAll('.tab')[0]); let sel=document.getElementById('tipe'); for(let i=0;i<sel.options.length;i++){ if(sel.options[i].text.includes(t)) sel.selectedIndex=i; } alert(t+' dipilih / selected'); }
-function renderRooms(){ let h=''; let opt=''; let hkOpt=''; let engOpt=''; let qrOpt=''; for(let k of nomorKamar){ let st=rooms[k]; let col=st=='VACANT'?'#2ecc71':st=='OCCUPIED'?'#e74c3c':st=='DIRTY'?'#e67e22':'#3498db'; h+=`<div class="room" style="background:${col}" onclick="ubahKamar(${k})"><b>${k}</b><br><small>${st}</small></div>`; if(st=='VACANT') opt+=`<option value="${k}">Kamar / Room ${k} - Vacant</option>`; hkOpt+=`<option value="${k}">Kamar ${k} - ${st}</option>`; engOpt+=`<option value="${k}">Kamar ${k}</option>`; qrOpt+=`<option value="${k}">Kamar / Room ${k}</option>`; } document.getElementById('rooms').innerHTML=h; document.getElementById('kamarPilih').innerHTML=opt||'<option>Tidak ada kamar kosong / No vacant room</option>'; document.getElementById('hkKamar').innerHTML=hkOpt; document.getElementById('engKamar').innerHTML=engOpt; document.getElementById('qrKamar').innerHTML=qrOpt; }
+function pilihKamar(t){ showTab('fo',document.querySelectorAll('.tab')[0]); let sel=document.getElementById('tipe'); for(let i=0;i<sel.options.length;i++){ if(sel.options[i].text.includes(t)) sel.selectedIndex=i; } alert(t+' dipilih'); }
+function renderRooms(){ let h=''; let opt=''; let hkOpt=''; let engOpt=''; let qrOpt=''; for(let k of nomorKamar){ let st=rooms[k]; let col=st=='VACANT'?'#2ecc71':st=='OCCUPIED'?'#e74c3c':st=='DIRTY'?'#e67e22':'#3498db'; h+=`<div class="room" style="background:${col}" onclick="ubahKamar(${k})"><b>${k}</b><br><small>${st}</small></div>`; if(st=='VACANT') opt+=`<option value="${k}">Room ${k} - Vacant</option>`; hkOpt+=`<option value="${k}">Kamar ${k} - ${st}</option>`; engOpt+=`<option value="${k}">Kamar ${k}</option>`; qrOpt+=`<option value="${k}">Kamar ${k}</option>`; } document.getElementById('rooms').innerHTML=h; document.getElementById('kamarPilih').innerHTML=opt||'<option>Tidak ada kamar kosong</option>'; document.getElementById('hkKamar').innerHTML=hkOpt; document.getElementById('engKamar').innerHTML=engOpt; document.getElementById('qrKamar').innerHTML=qrOpt; }
 function ubahKamar(k){ let u=['VACANT','OCCUPIED','DIRTY','CLEANING']; rooms[k]=u[(u.indexOf(rooms[k])+1)%4]; renderRooms(); updateKPI(); }
-function addRes(){ let n=document.getElementById('nama').value; let t=document.getElementById('tipe'); let arr=t.value.split('|'); let harga=parseInt(arr[0]); let label=arr[1]; let k=document.getElementById('kamarPilih').value; if(!n) return alert('Isi nama tamu / Fill guest name'); let malam=2; try{ let a=new Date(document.getElementById('cin').value); let b=new Date(document.getElementById('cout').value); if(a&&b&&b>a) malam=Math.round((b-a)/86400000);}catch(e){} let total=harga*malam; let cinV=document.getElementById('cin').value; let coutV=document.getElementById('cout').value; data.push({nama:n,kamar:k,tipe:label,harga:harga,malam:malam,status:'BOOKED',bill:total,detail:['Kamar '+label+' '+malam+' malam / nights - Rp '+total.toLocaleString('id-ID')],req:document.getElementById('req').value}); rooms[k]='OCCUPIED'; kirimSheet({nama:n,kamar:k,tipe:label,cin:cinV,cout:coutV,status:'BOOKED',bill:total}); renderRooms(); render(); updateKPI(); document.getElementById('nama').value=''; alert('Reservation berhasil! / Success!'); }
-function render(){ let h=''; let opt=''; let fbOpt=''; let laundOpt=''; data.forEach((d,i)=>{ let cls=d.status=='CHECK-IN'?'in':d.status=='BOOKED'?'booked':'out'; h+=`<tr><td><b>${d.nama}</b><br><small>Kamar ${d.kamar} - ${d.tipe}</small></td><td><span class="badge ${cls}">${d.status}</span></td><td><b>Rp ${d.bill.toLocaleString('id-ID')}</b></td><td>${d.status=='BOOKED'?`<button onclick="checkin(${i})">Check-In</button>`:d.status=='CHECK-IN'?`<button class="red" onclick="checkout(${i})">Check-Out</button>`:'Selesai / Done'}</td></tr>`; if(d.status!='CHECK-OUT'){ opt+=`<option value="${i}">${d.nama} - Kamar ${d.kamar}</option>`; fbOpt+=`<option value="${i}">${d.nama} - Kamar ${d.kamar}</option>`; laundOpt+=`<option value="${i}">${d.nama} - Kamar ${d.kamar}</option>`; } }); document.getElementById('list').innerHTML=h||'<tr><td colspan=4>Belum ada tamu / No guest yet</td></tr>'; document.getElementById('pilihTamu').innerHTML=opt||'<option>Belum ada tamu aktif / No active guest</option>'; document.getElementById('fbTamu').innerHTML=fbOpt||'<option>Belum ada tamu / No guest</option>'; document.getElementById('laundryTamu').innerHTML=laundOpt||'<option>Belum ada tamu / No guest</option>'; let s=''; data.forEach(d=>{ s+=`Kamar ${d.kamar} - ${d.nama} (${d.status}) Rp ${d.bill.toLocaleString('id-ID')}\n${d.detail.map(x=>'  • '+x).join('\n')}\n\n`}); document.getElementById('detailBill').innerText=s||'Belum ada bill / No bill yet'; }
+function hitungMalam(){ try{ let a=new Date(document.getElementById('cin').value); let b=new Date(document.getElementById('cout').value); if(a&&b&&b>a) return Math.round((b-a)/86400000);}catch(e){} return 2; }
+function addRes(){ let n=document.getElementById('nama').value; let t=document.getElementById('tipe'); let arr=t.value.split('|'); let harga=parseInt(arr[0]); let label=arr[1]; let k=document.getElementById('kamarPilih').value; if(!n) return alert('Isi Guest Name dulu!'); let malam=hitungMalam(); let total=harga*malam; data.push({nama:n,kamar:k,tipe:label,harga:harga,malam:malam,status:'BOOKED',bill:total,detail:['Room '+label+' '+malam+' nights - Rp '+total.toLocaleString('id-ID')],req:document.getElementById('req').value,booker:document.getElementById('booker').value,rate:document.getElementById('rateCode').value}); rooms[k]='OCCUPIED'; kirimSheet({nama:n,kamar:k,tipe:label,cin:document.getElementById('cin').value,cout:document.getElementById('cout').value,status:'BOOKED',bill:total}); renderRooms(); render(); updateKPI(); document.getElementById('nama').value=''; alert('Reservation berhasil! - Opera Style'); }
+function addResAndCheckin(){ addRes(); let idx=data.length-1; if(idx>=0){ data[idx].status='CHECK-IN'; render(); updateKPI(); alert(data[idx].nama+' langsung CHECK-IN!'); } }
+function render(){ let h=''; let opt=''; let fbOpt=''; let laundOpt=''; data.forEach((d,i)=>{ let cls=d.status=='CHECK-IN'?'in':d.status=='BOOKED'?'booked':'out'; h+=`<tr><td><b>${d.nama}</b><br><small>Room ${d.kamar} - ${d.tipe} | ${d.malam} nights | Rate: ${d.rate||'RACK'}</small></td><td><span class="badge ${cls}">${d.status}</span></td><td><b>Rp ${d.bill.toLocaleString('id-ID')}</b></td><td>${d.status=='BOOKED'?`<button onclick="checkin(${i})">Check-In</button>`:d.status=='CHECK-IN'?`<button class="red" onclick="checkout(${i})">Check-Out</button>`:'Done'}</td></tr>`; if(d.status!='CHECK-OUT'){ opt+=`<option value="${i}">${d.nama} - Room ${d.kamar}</option>`; fbOpt+=`<option value="${i}">${d.nama} - Room ${d.kamar}</option>`; laundOpt+=`<option value="${i}">${d.nama} - Room ${d.kamar}</option>`; } }); document.getElementById('list').innerHTML=h||'<tr><td colspan=4>Belum ada tamu / No guest</td></tr>'; document.getElementById('pilihTamu').innerHTML=opt||'<option>Belum ada tamu</option>'; document.getElementById('fbTamu').innerHTML=fbOpt||'<option>Belum ada tamu</option>'; document.getElementById('laundryTamu').innerHTML=laundOpt||'<option>Belum ada tamu</option>'; let s=''; data.forEach(d=>{ s+=`Room ${d.kamar} - ${d.nama} (${d.status}) Rp ${d.bill.toLocaleString('id-ID')}\n${d.detail.map(x=>'  • '+x).join('\n')}\n\n`}); document.getElementById('detailBill').innerText=s||'Belum ada bill'; }
 function checkin(i){ data[i].status='CHECK-IN'; render(); updateKPI(); alert(data[i].nama+' Check-In!'); }
-function addCharge(){ let i=document.getElementById('pilihTamu').value; if(i===''||!data[i]) return alert('Pilih tamu / Select guest'); let v=document.getElementById('item').value; let harga=parseInt(v.split(' - ')[1]); let item=v.split(' - ')[0]; let qty=parseInt(document.getElementById('qty').value)||1; let total=harga*qty; data[i].bill+=total; data[i].detail.push(item+' x'+qty+' - Rp '+total.toLocaleString('id-ID')); render(); updateKPI(); }
-function checkout(i){ let d=data[i]; document.getElementById('strukIsi').innerText=`DLapanDatu Hotel - SMK Negeri 1 Gerung\nTamu / Guest: ${d.nama}\nKamar / Room: ${d.kamar} - ${d.tipe} (${d.malam} malam / nights)\n${d.detail.join('\n')}\nTOTAL: Rp ${d.bill.toLocaleString('id-ID')}\nTerima kasih / Thank you!`; d.status='CHECK-OUT'; rooms[d.kamar]='DIRTY'; renderRooms(); render(); updateKPI(); alert('Check-Out berhasil! Kamar '+d.kamar+' jadi DIRTY. / Success! Room dirty.'); }
+function addCharge(){ let i=document.getElementById('pilihTamu').value; if(i===''||!data[i]) return alert('Pilih tamu'); let v=document.getElementById('item').value; let harga=parseInt(v.split(' - ')[1]); let item=v.split(' - ')[0]; let qty=parseInt(document.getElementById('qty').value)||1; let total=harga*qty; data[i].bill+=total; data[i].detail.push(item+' x'+qty+' - Rp '+total.toLocaleString('id-ID')); render(); updateKPI(); }
+function checkout(i){ let d=data[i]; document.getElementById('strukIsi').innerText=`DLapanDatu Hotel - SMK Negeri 1 Gerung - GUEST REGISTRATION CARD\nGuest Name: ${d.nama}\nRoom: ${d.kamar} - ${d.tipe} (${d.malam} nights)\nRate Code: ${d.rate||'RACK'} | Booker: ${d.booker||'-'}\nSpecial Request: ${d.req||'-'}\n------------------------\n${d.detail.join('\n')}\nTOTAL: Rp ${d.bill.toLocaleString('id-ID')}\nTerima kasih / Thank You!`; d.status='CHECK-OUT'; rooms[d.kamar]='DIRTY'; renderRooms(); render(); updateKPI(); alert('Check-Out berhasil! Room '+d.kamar+' jadi DIRTY.'); }
 function kirimShift(){ let p=document.getElementById('pesanShift').value; if(!p) return; listShift.push(petugas+' ('+shift+'): '+p); document.getElementById('listShift').innerHTML=listShift.map(x=>`<div class="notif">📩 ${x}</div>`).join(''); document.getElementById('pesanShift').value=''; }
-function selesaiHK(){ let k=document.getElementById('hkKamar').value; rooms[k]='VACANT'; renderRooms(); updateKPI(); alert('Kamar '+k+' sudah bersih! / Room clean!'); }
+function selesaiHK(){ let k=document.getElementById('hkKamar').value; rooms[k]='VACANT'; renderRooms(); updateKPI(); alert('Kamar '+k+' bersih!'); }
 function tambahHKReq(){ let v=document.getElementById('hkReq').value; if(!v) return; listHK.push(v); document.getElementById('listHK').innerHTML=listHK.map(x=>`<div class="notif">🧹 ${x}</div>`).join(''); document.getElementById('hkReq').value=''; }
-function orderFB(){ let i=document.getElementById('fbTamu').value; if(i===''||!data[i]) return alert('Pilih tamu / Select guest'); let v=document.getElementById('fbMenu').value; let harga=parseInt(v.split(' - ')[1]); let item=v.split(' - ')[0]; let qty=parseInt(document.getElementById('fbQty').value)||1; let total=harga*qty; data[i].bill+=total; data[i].detail.push('[F&B] '+item+' x'+qty+' - Rp '+total.toLocaleString('id-ID')); listFB.push('Kamar '+data[i].kamar+' - '+item+' x'+qty); document.getElementById('listFB').innerHTML=listFB.map(x=>`<div class="notif">🍽️ ${x}</div>`).join(''); render(); updateKPI(); }
-function orderLaundry(){ let i=document.getElementById('laundryTamu').value; if(i===''||!data[i]) return alert('Pilih tamu / Select guest'); let v=document.getElementById('laundryJenis').value.split('|'); let kg=parseFloat(document.getElementById('laundryKg').value)||1; let total=parseInt(v[0])*kg; data[i].bill+=total; data[i].detail.push('[Laundry] '+v[1]+' '+kg+' Kg - Rp '+total.toLocaleString('id-ID')); listLaundry.push('Kamar '+data[i].kamar+' - '+v[1]+' '+kg+' Kg = Rp '+total.toLocaleString('id-ID')); document.getElementById('listLaundry').innerHTML=listLaundry.map(x=>`<div class="notif">👕 ${x}</div>`).join(''); render(); updateKPI(); alert('Laundry ditambah ke bill! / Added to bill!'); }
+function orderFB(){ let i=document.getElementById('fbTamu').value; if(i===''||!data[i]) return alert('Pilih tamu'); let v=document.getElementById('fbMenu').value; let harga=parseInt(v.split(' - ')[1]); let item=v.split(' - ')[0]; let qty=parseInt(document.getElementById('fbQty').value)||1; let total=harga*qty; data[i].bill+=total; data[i].detail.push('[F&B] '+item+' x'+qty+' - Rp '+total.toLocaleString('id-ID')); listFB.push('Room '+data[i].kamar+' - '+item+' x'+qty); document.getElementById('listFB').innerHTML=listFB.map(x=>`<div class="notif">🍽️ ${x}</div>`).join(''); render(); updateKPI(); }
+function orderLaundry(){ let i=document.getElementById('laundryTamu').value; if(i===''||!data[i]) return alert('Pilih tamu'); let v=document.getElementById('laundryJenis').value.split('|'); let kg=parseFloat(document.getElementById('laundryKg').value)||1; let total=parseInt(v[0])*kg; data[i].bill+=total; data[i].detail.push('[Laundry] '+v[1]+' '+kg+' Kg - Rp '+total.toLocaleString('id-ID')); listLaundry.push('Room '+data[i].kamar+' - '+v[1]+' '+kg+' Kg = Rp '+total.toLocaleString('id-ID')); document.getElementById('listLaundry').innerHTML=listLaundry.map(x=>`<div class="notif">👕 ${x}</div>`).join(''); render(); updateKPI(); alert('Laundry ditambah ke bill!'); }
 function laporEng(){ let k=document.getElementById('engKamar').value; let j=document.getElementById('engJenis').value; listEng.push('Kamar '+k+' - '+j); document.getElementById('listEng').innerHTML=listEng.map(x=>`<div class="notif">🔧 ${x}</div>`).join(''); }
 function tambahAcc(){ let v=document.getElementById('accReq').value; if(!v) return; listAcc.push(v); document.getElementById('listAcc').innerHTML=listAcc.map(x=>`<div class="notif">💰 ${x}</div>`).join(''); document.getElementById('accReq').value=''; }
 function updateKPI(){ let terisi=data.filter(d=>d.status=='CHECK-IN').length; let booked=data.filter(d=>d.status=='BOOKED').length; let kotor=Object.values(rooms).filter(r=>r=='DIRTY').length; let uang=data.reduce((a,d)=>a+d.bill,0); document.getElementById('kpiTerisi').innerText=terisi; document.getElementById('kpiBooked').innerText=booked; document.getElementById('kpiKotor').innerText=kotor; document.getElementById('kpiUang').innerText='Rp '+uang.toLocaleString('id-ID'); }
-function buatLaporan(){ let uang=data.reduce((a,d)=>a+d.bill,0); document.getElementById('laporan').innerHTML=`<div style="white-space:pre-line">LAPORAN HARIAN / DAILY REPORT - DLapanDatu Hotel - SMK Negeri 1 Gerung - ${new Date().toLocaleDateString('id-ID')}\nTotal Tamu / Guests: ${data.length}\nTOTAL: Rp ${uang.toLocaleString('id-ID')}</div>`; }
-function buatQR(){
-  let kamar=document.getElementById('qrKamar').value;
-  let link='https://ikhtiarbarokah400-creator.github.io/FO-DLapanDatu/?mode=guest&room='+kamar;
-  let qrImg='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(link);
-  document.getElementById('qrHasil').innerHTML=`<div class="qr-box"><h3>QR Kamar / Room ${kamar}</h3><img src="${qrImg}" style="width:200px;height:200px"><p style="font-size:13px"><b>DLapanDatu Hotel - SMK Negeri 1 Gerung</b><br>Scan untuk Room Service / Scan for Room Service - Kamar / Room ${kamar}</p><p style="font-size:12px;word-break:break-all;color:#555">${link}</p><button class="orange" onclick="window.print()">🖨️ Print QR Ini / Print QR</button></div>`;
-  listQR.push('QR Kamar '+kamar+' dibuat / created - '+new Date().toLocaleTimeString('id-ID'));
-  document.getElementById('listQR').innerHTML=listQR.map(x=>`<div class="notif">📱 ${x}</div>`).join('');
-}
+function buatLaporan(){ let uang=data.reduce((a,d)=>a+d.bill,0); document.getElementById('laporan').innerHTML=`<div style="white-space:pre-line">LAPORAN HARIAN - DLapanDatu - SMK Negeri 1 Gerung - ${new Date().toLocaleDateString('id-ID')}\nTotal Tamu: ${data.length}\nTOTAL: Rp ${uang.toLocaleString('id-ID')}</div>`; }
+function buatQR(){ let kamar=document.getElementById('qrKamar').value; let link='https://ikhtiarbarokah400-creator.github.io/FO-DLapanDatu/?mode=guest&room='+kamar; let qrImg='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(link); document.getElementById('qrHasil').innerHTML=`<div class="qr-box"><h3>QR Room ${kamar}</h3><img src="${qrImg}" style="width:200px;height:200px"><p><b>DLapanDatu Hotel - SMK Negeri 1 Gerung</b><br>Scan untuk Room Service - Room ${kamar}</p><button class="orange" onclick="window.print()">🖨️ Print QR</button></div>`; }
 </script>
 </body>
 </html>
