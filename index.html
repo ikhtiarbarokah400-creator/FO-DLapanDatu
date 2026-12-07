@@ -112,7 +112,7 @@ button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} b
 <div id="tab-acc" class="card hidden"><h3>🧾 Accounting</h3><div id="laporan"></div><button class="blue" onclick="buatLaporan()">📊 Buat Laporan Hari Ini</button><button onclick="window.print()">🖨️ Print Laporan</button><h3>Request Dana / Barang</h3><input id="accReq" placeholder="Beli kopi 5kg"><button class="purple" onclick="tambahAcc()">+ Ajukan</button><div id="listAcc"></div></div>
 </div>
 <script>
-const SHEET_URL="";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbyjr5KkJ18j2ZIbLiCyG1u9mt0FX8ZGfj0tHtZaxRp_5Nin0hmyMBanMxu13HTihBnW/exec";
 let petugas='',dept='',shift=''; let data=[]; let rooms={};
 let nomorKamar=[101,102,103,104,105,106,107,108,201,202,203,204,205,206,301,302,401,402,403,404];
 nomorKamar.forEach(k=>rooms[k]='VACANT');
