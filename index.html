@@ -11,8 +11,8 @@
 .header-left{display:flex;align-items:center;gap:12px}
 .card{background:#fff;padding:14px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px #0001}
 input,select,textarea,button{width:100%;padding:10px;margin:4px 0;border-radius:6px;border:1px solid #cbd5e1;font-family:Arial}
-button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} button.blue{background:#2471a3} button.red{background:#c0392b} button.orange{background:#e67e22} button.grey{background:#7f8c8d} button.purple{background:#8e44ad}
-.tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{padding:9px 13px;border-radius:20px;background:#ddd;cursor:pointer;font-size:13px;font-weight:bold} .tab.active{background:#0f3d2e;color:#fff}
+button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} button.blue{background:#2471a3} button.red{background:#c0392b} button.orange{background:#e67e22} button.grey{background:#7f8c8d} button.purple{background:#8e44ad} button.pink{background:#c2185b}
+.tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{padding:9px 13px;border-radius:20px;background:#ddd;cursor:pointer;font-size:13px;font-weight:bold}
 .hidden{display:none} table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;vertical-align:top}
 .badge{padding:3px 9px;border-radius:20px;font-size:11px;color:#fff} .in{background:#27ae60} .booked{background:#f39c12} .out{background:#95a5a6}
 .opera{background:#f1f5f9;border:2px solid #0f3d2e;border-radius:10px;padding:12px}
@@ -29,7 +29,36 @@ button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} b
 .qr-box{text-align:center;border:2px dashed #0a7a5c;padding:12px;border-radius:12px;background:#f0fff8}
 .notif{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;margin:6px 0}
 .laundry-box{background:#fef9e7;border:1px solid #f9e79f;padding:12px;border-radius:10px}
+.hrd-box{background:#fce4ec;border:1px solid #f8bbd0;padding:12px;border-radius:10px}
 .login-logo{width:180px;height:180px;object-fit:contain;background:#000;display:block;margin:0 auto 8px;border-radius:12px;padding:10px}
+/* ===== WARNA KPI DASHBOARD ===== */
+.kpi div{box-shadow:0 3px 10px #0002}
+.kpi div:nth-child(1){background:linear-gradient(135deg,#0a7a5c,#14b89a)}
+.kpi div:nth-child(2){background:linear-gradient(135deg,#b7791f,#f2b544)}
+.kpi div:nth-child(3){background:linear-gradient(135deg,#b3402a,#e76f51)}
+.kpi div:nth-child(4){background:linear-gradient(135deg,#0f3d2e,#1d6a4f)}
+.kpi span{letter-spacing:.5px;text-transform:uppercase;opacity:.95}
+/* ===== WARNA TAB MENU ===== */
+.tab{transition:.2s;border:2px solid transparent}
+.tabs .tab:nth-child(1){background:#dff3ec;color:#0f3d2e}
+.tabs .tab:nth-child(2){background:#e0f2f1;color:#00695c}
+.tabs .tab:nth-child(3){background:#e3f2fd;color:#1565c0}
+.tabs .tab:nth-child(4){background:#e8f5e9;color:#2e7d32}
+.tabs .tab:nth-child(5){background:#fff3e0;color:#e65100}
+.tabs .tab:nth-child(6){background:#f3e5f5;color:#6a1b9a}
+.tabs .tab:nth-child(7){background:#fbe9e7;color:#bf360c}
+.tabs .tab:nth-child(8){background:#e8eaf6;color:#283593}
+.tabs .tab:nth-child(9){background:#fce4ec;color:#880e4f}
+.tabs .tab.active{color:#fff;transform:translateY(-1px);box-shadow:0 3px 8px #0003}
+.tabs .tab:nth-child(1).active{background:#0f3d2e}
+.tabs .tab:nth-child(2).active{background:#00897b}
+.tabs .tab:nth-child(3).active{background:#1976d2}
+.tabs .tab:nth-child(4).active{background:#43a047}
+.tabs .tab:nth-child(5).active{background:#ef6c00}
+.tabs .tab:nth-child(6).active{background:#8e24aa}
+.tabs .tab:nth-child(7).active{background:#d84315}
+.tabs .tab:nth-child(8).active{background:#3949ab}
+.tabs .tab:nth-child(9).active{background:#c2185b}
 @media(max-width:600px){.opera-grid{grid-template-columns:1fr} .opera-full{grid-column:span 1} .rooms{grid-template-columns:repeat(4,1fr)} .room-grid,.menu-grid{grid-template-columns:1fr} .kpi{grid-template-columns:repeat(2,1fr)} .opera-btns{flex-direction:column}}
 @media print{body *{visibility:hidden} #struk,#struk *{visibility:visible} #struk{position:absolute;top:0;left:0;width:100%}}
 </style>
@@ -46,7 +75,7 @@ button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} b
 <img src="logo.png" class="login-logo">
 <h1>DLapanDatu Hotel</h1><p><b>Front Office System</b></p><p style="font-size:12px;color:#666">SMK Negeri 1 Gerung - Lombok Barat, NTB<br>Teaching Factory - DLapanDatu PMS</p>
 <input id="user" placeholder="Nama Petugas, misal: Made">
-<select id="dept"><option>Front Office</option><option>Housekeeping</option><option>F&B / Restaurant</option><option>Engineering</option><option>Accounting</option></select>
+<select id="dept"><option>Front Office</option><option>Housekeeping</option><option>F&B / Restaurant</option><option>Engineering</option><option>Accounting</option><option>HRD</option></select>
 <select id="shift"><option>Shift Pagi (07.00-15.00)</option><option>Shift Sore (15.00-23.00)</option><option>Shift Malam (23.00-07.00)</option></select>
 <button onclick="masuk()">Masuk ke Sistem / Login</button>
 <button class="grey" onclick="bukaGuestDemo()">👀 Lihat Tampilan Tamu (QR)</button>
@@ -63,6 +92,7 @@ button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} b
 <div class="tab" onclick="showTab('laundry',this)">👕 Laundry</div>
 <div class="tab" onclick="showTab('eng',this)">🔧 Engineering</div>
 <div class="tab" onclick="showTab('acc',this)">🧾 Accounting</div>
+<div class="tab" onclick="showTab('hrd',this)">👥 HRD</div>
 </div>
 <div id="tab-fo" class="card">
 <div class="opera">
@@ -109,6 +139,24 @@ button{background:#0a7a5c;color:#fff;font-weight:bold;border:0;cursor:pointer} b
 <div id="tab-laundry" class="card hidden"><h3>👕 Laundry</h3><div class="laundry-box">Cuci + Setrika Rp 30.000/kg | Setrika Saja Rp 20.000/kg | Express 3 Jam Rp 50.000/kg<br><small>Diambil 09.00, kembali besok 17.00</small></div><select id="laundryTamu"></select><select id="laundryJenis"><option value="30000|Cuci + Setrika">Cuci + Setrika - Rp 30.000/kg</option><option value="20000|Setrika Saja">Setrika Saja - Rp 20.000/kg</option><option value="50000|Express 3 Jam">Express 3 Jam - Rp 50.000/kg</option></select><input id="laundryKg" type="number" value="2"><button class="purple" onclick="orderLaundry()">🧺 Tambah Laundry + Bill</button><div id="listLaundry"></div></div>
 <div id="tab-eng" class="card hidden"><h3>🔧 Engineering</h3><select id="engKamar"></select><select id="engJenis"><option>AC Tidak Dingin / AC Not Cold</option><option>Lampu Mati / Lamp Off</option><option>Keran Bocor / Leaking Tap</option><option>TV Rusak / TV Broken</option></select><button class="orange" onclick="laporEng()">🚨 Lapor</button><div id="listEng"></div></div>
 <div id="tab-acc" class="card hidden"><h3>🧾 Accounting</h3><div id="laporan"></div><button class="blue" onclick="buatLaporan()">📊 Buat Laporan Hari Ini</button><button onclick="window.print()">🖨️ Print Laporan</button><h3>Request Dana / Barang</h3><input id="accReq" placeholder="Beli kopi 5kg"><button class="purple" onclick="tambahAcc()">+ Ajukan</button><div id="listAcc"></div></div>
+<div id="tab-hrd" class="card hidden">
+<h3>👥 HRD - Human Resources</h3>
+<div class="hrd-box"><b>Jadwal Shift DLapanDatu</b><br>Shift Pagi 07.00-15.00 | Shift Sore 15.00-23.00 | Shift Malam 23.00-07.00<br><small>Datang 15 menit sebelum shift, pakai seragam rapi dan name tag.</small></div>
+<h3>Tambah Karyawan / Siswa PKL</h3>
+<div class="opera-grid">
+<div><label>Nama Karyawan</label><input id="hrdNama" placeholder="e.g. Made Wirawan"></div>
+<div><label>Jabatan</label><input id="hrdJabatan" placeholder="e.g. Receptionist"></div>
+<div><label>Departemen</label><select id="hrdDept"><option>Front Office</option><option>Housekeeping</option><option>F&B / Restaurant</option><option>Engineering</option><option>Accounting</option><option>HRD</option></select></div>
+<div><label>Shift</label><select id="hrdShift"><option>Shift Pagi (07.00-15.00)</option><option>Shift Sore (15.00-23.00)</option><option>Shift Malam (23.00-07.00)</option></select></div>
+</div>
+<button class="pink" onclick="tambahKaryawan()">+ Tambah Karyawan</button>
+<h3>Daftar Karyawan & Absensi Hari Ini</h3>
+<table><thead><tr><th>Nama / Jabatan</th><th>Dept / Shift</th><th>Absensi</th><th>Action</th></tr></thead><tbody id="listHRD"></tbody></table>
+<h3>Pengumuman HRD</h3>
+<textarea id="hrdInfo" placeholder="e.g. Briefing pagi besok jam 06.45 di lobby"></textarea>
+<button class="pink" onclick="tambahInfoHRD()">📢 Kirim Pengumuman</button>
+<div id="listInfoHRD"></div>
+</div>
 </div>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbyjr5KkJ18j2ZIbLiCyG1u9mt0FX8ZGfj0tHtZaxRp_5Nin0hmyMBanMxu13HTihBnW/exec";
@@ -118,6 +166,14 @@ let TIPE_KAMAR={101:'Superior',102:'Superior',103:'Superior',104:'Superior',105:
 let HARGA_TIPE={'Superior':650000,'Deluxe':850000,'Family Room':1200000,'Suite':1500000};
 nomorKamar.forEach(k=>rooms[k]='VACANT');
 let listShift=[],listHK=[],listFB=[],listEng=[],listAcc=[],listQR=[],listLaundry=[];
+let karyawan=[
+ {nama:'Made Wirawan',jabatan:'Front Office Manager',dept:'Front Office',shift:'Shift Pagi (07.00-15.00)',absen:'Belum Absen'},
+ {nama:'Siti Rahmawati',jabatan:'Receptionist',dept:'Front Office',shift:'Shift Sore (15.00-23.00)',absen:'Belum Absen'},
+ {nama:'Budi Santoso',jabatan:'Room Attendant',dept:'Housekeeping',shift:'Shift Pagi (07.00-15.00)',absen:'Belum Absen'},
+ {nama:'Dewi Lestari',jabatan:'Waitress',dept:'F&B / Restaurant',shift:'Shift Sore (15.00-23.00)',absen:'Belum Absen'},
+ {nama:'Andi Pratama',jabatan:'Technician',dept:'Engineering',shift:'Shift Malam (23.00-07.00)',absen:'Belum Absen'}
+];
+let listInfoHRD=['Briefing pagi setiap hari jam 06.45 di lobby.'];
 let MENU=[
  {nama:'Ayam Taliwang',harga:95000,img:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80',desc:'Ayam bakar pedas khas Lombok, nasi, plecing',en:'Grilled spicy chicken, Lombok signature'},
  {nama:'Plecing Kangkung',harga:35000,img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80',desc:'Kangkung, sambal tomat pedas, kacang',en:'Water spinach, spicy sambal'},
@@ -136,7 +192,7 @@ function bukaGuestDemo(){ window.open(location.pathname+'?mode=guest&room=101','
 function guestOrder(i){ let m=MENU[i]; let t='Order Berhasil! '+m.nama+' - Rp '+m.harga.toLocaleString('id-ID')+' Kamar '+roomGuest; document.getElementById('guestHasil').innerHTML='<div class="notif">'+t+'</div>'+document.getElementById('guestHasil').innerHTML; alert(t); }
 function guestLaundryOrder(){ let v=document.getElementById('guestLaundry').value.split('|'); let kg=parseFloat(document.getElementById('guestLaundryKg').value)||1; let total=parseInt(v[0])*kg; let t='Laundry Berhasil! '+v[1]+' '+kg+' Kg = Rp '+total.toLocaleString('id-ID')+' Kamar '+roomGuest; document.getElementById('guestHasil').innerHTML='<div class="notif">'+t+'</div>'+document.getElementById('guestHasil').innerHTML; alert(t); }
 function guestHKOrder(){ let v=document.getElementById('guestHK').value; document.getElementById('guestHasil').innerHTML='<div class="notif">Request terkirim: '+v+' Kamar '+roomGuest+'</div>'+document.getElementById('guestHasil').innerHTML; alert('Request terkirim!'); }
-function masuk(){ petugas=document.getElementById('user').value||'Petugas'; dept=document.getElementById('dept').value; shift=document.getElementById('shift').value; document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('infoPetugas').innerText='Petugas: '+petugas+' | Dept: '+dept+' | '+shift; renderRooms(); render(); updateKPI(); let tabs=document.querySelectorAll('.tab'); let map={'Front Office':[0,1,2,3,4,5,6,7],'Housekeeping':[1,3,5],'F&B / Restaurant':[4],'Engineering':[6],'Accounting':[7]}; let allow=map[dept]||[0,1,2,3,4,5,6,7]; tabs.forEach((t,i)=>{ t.style.display=allow.includes(i)?'':'none'; }); let tabIds=['fo','kamar','qr','hk','fb','laundry','eng','acc']; showTab(tabIds[allow[0]], tabs[allow[0]]); loadDariSheet(); setInterval(function(){ if(!document.getElementById('app').classList.contains('hidden')) loadDariSheet(); },5000); }
+function masuk(){ petugas=document.getElementById('user').value||'Petugas'; dept=document.getElementById('dept').value; shift=document.getElementById('shift').value; document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('infoPetugas').innerText='Petugas: '+petugas+' | Dept: '+dept+' | '+shift; renderRooms(); render(); renderHRD(); updateKPI(); let tabs=document.querySelectorAll('.tab'); let map={'Front Office':[0,1,2,3,4,5,6,7,8],'Housekeeping':[1,3,5],'F&B / Restaurant':[4],'Engineering':[6],'Accounting':[7],'HRD':[8]}; let allow=map[dept]||[0,1,2,3,4,5,6,7,8]; tabs.forEach((t,i)=>{ t.style.display=allow.includes(i)?'':'none'; }); let tabIds=['fo','kamar','qr','hk','fb','laundry','eng','acc','hrd']; showTab(tabIds[allow[0]], tabs[allow[0]]); loadDariSheet(); setInterval(function(){ if(!document.getElementById('app').classList.contains('hidden')) loadDariSheet(); },5000); }
 function showTab(id,el){ document.querySelectorAll('[id^="tab-"]').forEach(e=>e.classList.add('hidden')); document.getElementById('tab-'+id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); }
 function syncTipe(){ let k=document.getElementById('kamarPilih').value; let wajib=TIPE_KAMAR[k]; if(!wajib) return; let sel=document.getElementById('tipe'); for(let i=0;i<sel.options.length;i++){ if(sel.options[i].text.includes(wajib)) sel.selectedIndex=i; } }
 function pilihKamar(t){ showTab('fo',document.querySelectorAll('.tab')[0]); let sel=document.getElementById('tipe'); for(let i=0;i<sel.options.length;i++){ if(sel.options[i].text.includes(t)) sel.selectedIndex=i; } let firstKamar=nomorKamar.find(k=>TIPE_KAMAR[k]==t); if(firstKamar){ document.getElementById('kamarPilih').value=firstKamar; syncTipe(); } alert(t+' dipilih'); }
@@ -145,7 +201,7 @@ function ubahKamar(k){ let u=['VACANT','OCCUPIED','DIRTY','CLEANING']; rooms[k]=
 function hitungMalam(){ try{ let a=new Date(document.getElementById('cin').value); let b=new Date(document.getElementById('cout').value); if(a&&b&&b>a) return Math.round((b-a)/86400000);}catch(e){} return 1; }
 function addRes(statusBaru){ let n=document.getElementById('nama').value; let t=document.getElementById('tipe'); let arr=t.value.split('|'); let harga=parseInt(arr[0]); let label=arr[1]; let k=document.getElementById('kamarPilih').value; let cin=document.getElementById('cin').value; let cout=document.getElementById('cout').value; let statusPakai = statusBaru || 'BOOKED'; if(!n) return alert('Isi Guest Name dulu!'); if(!cin || !cout) return alert('Isi tanggal Check-In & Check-Out dulu!'); if(new Date(cout) <= new Date(cin)) return alert('Check-Out harus setelah Check-In!'); if(TIPE_KAMAR[k]){ label=TIPE_KAMAR[k]; harga=HARGA_TIPE[label]; } let bentrok = data.find(d=>{ if(String(d.kamar)!=String(k)) return false; if(d.status=='CHECK-OUT') return false; if(!d.cin||!d.cout||isNaN(new Date(d.cin))||isNaN(new Date(d.cout))) return true; return (new Date(cin) < new Date(d.cout) && new Date(cout) > new Date(d.cin)); }); if(bentrok) return alert(' DOUBLE BOOKING!\nKamar '+k+' sudah dibooking '+bentrok.nama+' tanggal '+bentrok.cin+' -> '+bentrok.cout+'\nPilih kamar lain atau tanggal lain.'); let malam=hitungMalam(); if(isNaN(malam)||malam<1) malam=1; let total=harga*malam; kirimSheet({nama:n,kamar:k,tipe:label,cin:cin,cout:cout,status:statusPakai,bill:total}); document.getElementById('nama').value=''; setTimeout(loadDariSheet, 1000); alert('Reservation berhasil! Semua HP akan lihat dalam 5 detik.'); }
 function addResAndCheckin(){ addRes('CHECK-IN'); }
-function render(){ let h=''; let opt=''; let fbOpt=''; let laundOpt=''; data.forEach((d,i)=>{ let cls=d.status=='CHECK-IN'?'in':d.status=='BOOKED'?'booked':'out'; let tgl = (d.cin||'-') + ' -> ' + (d.cout||'-'); h+=`<tr><td><b>${d.nama}</b><br><small>Room ${d.kamar} - ${d.tipe} | ${d.malam} nights | Rate: ${d.rate||'RACK'}<br> ${tgl} ${d.booker?'| '+d.booker:''}</small></td><td><span class="badge ${cls}">${d.status}</span></td><td><b>Rp ${d.bill.toLocaleString('id-ID')}</b></td><td>${d.status=='BOOKED'?`<button onclick="checkin(${i})">Check-In</button>`:d.status=='CHECK-IN'?`<button class="red" onclick="checkout(${i})">Check-Out</button>`:'Done'}</td></tr>`; if(d.status!='CHECK-OUT'){ opt+=`<option value="${i}">${d.nama} - Room ${d.kamar}</option>`; fbOpt+=`<option value="${i}">${d.nama} - Room ${d.kamar}</option>`; laundOpt+=`<option value="${i}">${d.nama} - Room ${d.kamar}</option>`; } }); document.getElementById('list').innerHTML=h||'<tr><td colspan=4>Belum ada tamu / No guest</td></tr>'; document.getElementById('pilihTamu').innerHTML=opt||'<option>Belum ada tamu</option>'; document.getElementById('fbTamu').innerHTML=fbOpt||'<option>Belum ada tamu</option>'; document.getElementById('laundryTamu').innerHTML=laundOpt||'<option>Belum ada tamu</option>'; let s=''; data.forEach(d=>{ s+=`Room ${d.kamar} - ${d.nama} (${d.status}) Rp ${d.bill.toLocaleString('id-ID')}\n${d.detail.map(x=>' • '+x).join('\n')}\n\n`}); document.getElementById('detailBill').innerText=s||'Belum ada bill'; }
+function render(){ let h=''; let opt=''; let fbOpt=''; let laundOpt=''; data.forEach((d,i)=>{ let cls=d.status=='CHECK-IN'?'in':d.status=='BOOKED'?'booked':'out'; let tgl = (d.cin||'-') + ' -> ' + (d.cout||'-'); h+=<tr><td><b>${d.nama}</b><br><small>Room ${d.kamar} - ${d.tipe} | ${d.malam} nights | Rate: ${d.rate||'RACK'}<br> ${tgl} ${d.booker?'| '+d.booker:''}</small></td><td><span class="badge ${cls}">${d.status}</span></td><td><b>Rp ${d.bill.toLocaleString('id-ID')}</b></td><td>${d.status=='BOOKED'?<button onclick="checkin(${i})">Check-In</button>:d.status=='CHECK-IN'?<button class="red" onclick="checkout(${i})">Check-Out</button>:'Done'}</td></tr>; if(d.status!='CHECK-OUT'){ opt+=<option value="${i}">${d.nama} - Room ${d.kamar}</option>; fbOpt+=<option value="${i}">${d.nama} - Room ${d.kamar}</option>; laundOpt+=<option value="${i}">${d.nama} - Room ${d.kamar}</option>; } }); document.getElementById('list').innerHTML=h||'<tr><td colspan=4>Belum ada tamu / No guest</td></tr>'; document.getElementById('pilihTamu').innerHTML=opt||'<option>Belum ada tamu</option>'; document.getElementById('fbTamu').innerHTML=fbOpt||'<option>Belum ada tamu</option>'; document.getElementById('laundryTamu').innerHTML=laundOpt||'<option>Belum ada tamu</option>'; let s=''; data.forEach(d=>{ s+=Room ${d.kamar} - ${d.nama} (${d.status}) Rp ${d.bill.toLocaleString('id-ID')}\n${d.detail.map(x=>' • '+x).join('\n')}\n\n}); document.getElementById('detailBill').innerText=s||'Belum ada bill'; }
 function checkin(i){ let d=data[i]; kirimSheet({action:'update',row:d.row,status:'CHECK-IN',bill:d.bill}); setTimeout(loadDariSheet,1000); }
 function addCharge(){ let i=document.getElementById('pilihTamu').value; if(i===''||!data[i]) return alert('Pilih tamu'); let v=document.getElementById('item').value; let harga=parseInt(v.split(' - ')[1]); let qty=parseInt(document.getElementById('qty').value)||1; let total=harga*qty; let nb=data[i].bill+total; kirimSheet({action:'update',row:data[i].row,status:data[i].status,bill:nb}); setTimeout(loadDariSheet,1000); }
 function checkout(i){ let d=data[i]; document.getElementById('strukIsi').innerText='DLapanDatu Hotel - SMK Negeri 1 Gerung\nGuest: '+d.nama+'\nRoom: '+d.kamar+' - '+d.tipe+' ('+d.malam+' nights)\nTOTAL: Rp '+d.bill.toLocaleString('id-ID')+'\nTerima kasih!'; kirimSheet({action:'update',row:d.row,status:'CHECK-OUT',bill:d.bill}); setTimeout(loadDariSheet,1000); alert('Check-Out berhasil!'); }
@@ -156,6 +212,11 @@ function orderFB(){ let i=document.getElementById('fbTamu').value; if(i===''||!d
 function orderLaundry(){ let i=document.getElementById('laundryTamu').value; if(i===''||!data[i]) return alert('Pilih tamu'); let v=document.getElementById('laundryJenis').value.split('|'); let kg=parseFloat(document.getElementById('laundryKg').value)||1; let total=parseInt(v[0])*kg; let nb=data[i].bill+total; kirimSheet({action:'update',row:data[i].row,status:data[i].status,bill:nb}); listLaundry.push('Room '+data[i].kamar+' - '+v[1]+' '+kg+' Kg = Rp '+total.toLocaleString('id-ID')); document.getElementById('listLaundry').innerHTML=listLaundry.map(x=>'<div class="notif">'+x+'</div>').join(''); setTimeout(loadDariSheet,1000); alert('Laundry ditambah ke bill!'); }
 function laporEng(){ let k=document.getElementById('engKamar').value; let j=document.getElementById('engJenis').value; listEng.push('Kamar '+k+' - '+j); document.getElementById('listEng').innerHTML=listEng.map(x=>'<div class="notif">'+x+'</div>').join(''); }
 function tambahAcc(){ let v=document.getElementById('accReq').value; if(!v) return; listAcc.push(v); document.getElementById('listAcc').innerHTML=listAcc.map(x=>'<div class="notif">'+x+'</div>').join(''); document.getElementById('accReq').value=''; }
+function renderHRD(){ let h=''; karyawan.forEach((k,i)=>{ let cls=k.absen=='Hadir'?'in':k.absen=='Izin'?'booked':'out'; h+=<tr><td><b>${k.nama}</b><br><small>${k.jabatan}</small></td><td>${k.dept}<br><small>${k.shift}</small></td><td><span class="badge ${cls}">${k.absen}</span></td><td><button onclick="absenKaryawan(${i},'Hadir')">Hadir</button><button class="orange" onclick="absenKaryawan(${i},'Izin')">Izin</button><button class="red" onclick="hapusKaryawan(${i})">Hapus</button></td></tr>; }); document.getElementById('listHRD').innerHTML=h||'<tr><td colspan=4>Belum ada karyawan</td></tr>'; document.getElementById('listInfoHRD').innerHTML=listInfoHRD.map(x=>'<div class="notif">📢 '+x+'</div>').join(''); }
+function tambahKaryawan(){ let nama=document.getElementById('hrdNama').value; let jabatan=document.getElementById('hrdJabatan').value||'Staff'; if(!nama) return alert('Isi nama karyawan dulu!'); karyawan.push({nama:nama,jabatan:jabatan,dept:document.getElementById('hrdDept').value,shift:document.getElementById('hrdShift').value,absen:'Belum Absen'}); document.getElementById('hrdNama').value=''; document.getElementById('hrdJabatan').value=''; renderHRD(); alert(nama+' ditambahkan!'); }
+function absenKaryawan(i,status){ karyawan[i].absen=status; renderHRD(); }
+function hapusKaryawan(i){ if(confirm('Hapus '+karyawan[i].nama+'?')){ karyawan.splice(i,1); renderHRD(); } }
+function tambahInfoHRD(){ let v=document.getElementById('hrdInfo').value; if(!v) return; listInfoHRD.unshift(v); document.getElementById('hrdInfo').value=''; renderHRD(); }
 function updateKPI(){ let terisi=data.filter(d=>d.status=='CHECK-IN').length; let booked=data.filter(d=>d.status=='BOOKED').length; let kotor=Object.values(rooms).filter(r=>r=='DIRTY').length; let uang=data.reduce((a,d)=>a+d.bill,0); document.getElementById('kpiTerisi').innerText=terisi; document.getElementById('kpiBooked').innerText=booked; document.getElementById('kpiKotor').innerText=kotor; document.getElementById('kpiUang').innerText='Rp '+uang.toLocaleString('id-ID'); }
 function buatLaporan(){ let uang=data.reduce((a,d)=>a+d.bill,0); document.getElementById('laporan').innerHTML='<div style="white-space:pre-line">LAPORAN HARIAN - DLapanDatu - '+new Date().toLocaleDateString('id-ID')+'\nTotal Tamu: '+data.length+'\nTOTAL: Rp '+uang.toLocaleString('id-ID')+'</div>'; }
 function buatQR(){ let kamar=document.getElementById('qrKamar').value; let link='https://ikhtiarbarokah400-creator.github.io/FO-DLapanDatu/?mode=guest&room='+kamar; let qrImg='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(link); document.getElementById('qrHasil').innerHTML='<div class="qr-box"><h3>QR Room '+kamar+'</h3><img src="'+qrImg+'" style="width:200px;height:200px"><p><b>DLapanDatu Hotel</b><br>Scan untuk Room Service - Room '+kamar+'</p><button class="orange" onclick="window.print()">Print QR</button></div>'; }
